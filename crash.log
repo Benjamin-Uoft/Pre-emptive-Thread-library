@@ -1,0 +1,16 @@
+Test Case 1: Lock Destroy - Held by thread
+crash: thread.c:493: lock_destroy: Assertion `lock->flag == 0 && lock->num_cv == 0' failed.
+Test Case 2: Lock Destroy - CV associated
+crash: thread.c:493: lock_destroy: Assertion `lock->flag == 0 && lock->num_cv == 0' failed.
+Test Case 3: Lock Release - Not held
+crash: thread.c:524: lock_release: Assertion `lock->owner == running_thread' failed.
+Test Case 4: Lock Release - Not owner
+crash: thread.c:524: lock_release: Assertion `lock->owner == running_thread' failed.
+Test Case 5: CV Wait - Lock Not held
+crash: thread.c:569: cv_wait: Assertion `cv->lock->owner == running_thread' failed.
+Test Case 6: CV Destroy - Queue not empty
+crash: thread.c:557: cv_destroy: Assertion `queue_count(cv->queue)== 0' failed.
+Test Case 7: Thread Sleep - Interrupt enabled
+crash: thread.c:407: thread_sleep: Assertion `!interrupt_enabled()' failed.
+Test Case 8: Thread Wakeup - Interrupt enabled
+crash: thread.c:443: thread_wakeup: Assertion `!interrupt_enabled()' failed.
